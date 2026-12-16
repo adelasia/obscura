@@ -1,110 +1,37 @@
 # obscura
 
-DayZ anti-cheat mod that blocks NVIDIA Inspector LOD-bias abuse.
+Obscura is a DayZ anti-cheat mod that counters texture LOD bias tweaks that can make grass and other ground cover disappear.
 
-**License:** [CC BY-NC 4.0](LICENSE.txt)
-
-![Obscura](screenshots/screenshot1.png)
-
----
-
-**Complementary mod:** [captcha](https://github.com/adelasia/captcha) - captcha that blocks bots and LOD-bias abuse at connect.
-
----
-
-### False positives
-
-**At default settings, there should not be any false positives on any resolution.**
-
-A white screen only appears if Texture LOD Bias is raised.
-
-The mod's visible mip is set to **3** (mips 0–2 are invisible, 3+ are white).
-
-`x = log₂( max(2048 / width, 2048 / height) )`
-
-At default settings, **x stays below 3 on all common resolutions**, no false positives.
-
-**Either way, triggering means abnormal texture LOD is active.**
-
----
+**Tested on DayZ 1.30.164.484** with Obscura as the only mod on the server and client. The overlay stayed invisible at default texture LOD bias and turned solid white at +3.5 in the test setup.
 
 ## How it works
 
-- A fullscreen overlay is always active on the client while the mod is loaded.
-- At normal LOD bias the overlay is invisible.
-- At higher LOD bias the overlay becomes a solid white screen, making tampering obvious and unplayable.
+Obscura keeps a fullscreen overlay active on the client. It's invisible at default bias and turns solid white when a coarse enough texture mip is selected. The threshold varies by resolution and rendering settings. The mod does not ban players or report detections to the server.
 
-`LOD sensitivity varies by resolution; lower res needs less LOD bias, higher res needs more.`
+![Earlier gameplay captures showing progressively less grass at higher texture LOD bias, alongside an illustration of Obscura's white overlay](screenshots/obscura-comparison.jpg)
 
-<table>
-  <tr>
-    <td width="50%"><img src="screenshots/screenshot2.png" alt="Normal LOD bias" width="100%"/></td>
-    <td width="50%"><img src="screenshots/screenshot3.png" alt="Higher LOD bias" width="100%"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Normal LOD bias (±0)</b></td>
-    <td align="center"><b>Higher LOD bias (around +1.5 or higher)</b></td>
-  </tr>
-</table>
-
----
-
-## Why do I need this?
-
-This mod prevents players from using NVIDIA Inspector LOD bias to gain an unfair advantage.
-
-<table>
-  <tr>
-    <td width="33%"><img src="screenshots/screenshot4.png" alt="Normal LOD bias" width="100%"/></td>
-    <td width="33%"><img src="screenshots/screenshot5.png" alt="LOD bias +3" width="100%"/></td>
-    <td width="33%"><img src="screenshots/screenshot6.png" alt="LOD bias +12" width="100%"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Normal LOD bias (±0)</b></td>
-    <td align="center"><b>High LOD bias (+3)</b></td>
-    <td align="center"><b>Higher LOD bias (+12)</b></td>
-  </tr>
-</table>
-
----
+The gallery uses earlier gameplay screenshots for illustration. If the overlay appears at default bias, please report your resolution, GPU, and driver version in an issue.
 
 ## Install
 
-This repo is source only - grab the built mod from Steam Workshop, or build it
-yourself from this source using DayZ Tools (AddonBuilder).
+This repository contains source code. Build `@obscura` with DayZ Tools (AddonBuilder), or install the packaged mod from [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857140039) if you have access to the listing.
 
 ### Server
 
-1. Add `@obscura` to your server mod list (Workshop) or your own built `@obscura` folder.
-2. Place `obscura.bikey` into the server `keys/` folder.
+1. Add `@obscura` to your server's `-mod` list.
+2. Copy the build's `obscura.bikey` from `@obscura/keys/` into the server's `keys/` folder. If you're updating from an older test build, replace the old copy with the public key bundled with the new build.
 3. Set `verifySignatures = 2` in `serverDZ.cfg`.
 
 ### Client
 
-1. Subscribe on Steam Workshop **or** build `@obscura` yourself from this source.
-2. Enable `@obscura` in the launcher / DZSA mod list.
-
-A built client folder must include:
-
-```
-@obscura/
-  addons/obscura.pbo
-  addons/obscura.pbo.obscura.bisign
-  keys/obscura.bikey
-  meta.cpp
-```
-
-> Note: the signing key was rotated on 2026-07-14 - if you have an older
-> `adelasia.bikey` from a previous release, replace it with `obscura.bikey`.
+Enable `@obscura` in the DayZ Launcher or DZSA before joining a server that requires it.
 
 ## Feedback
 
-Report bugs by [opening an issue](https://github.com/adelasia/obscura/issues).
+[Report a bug](https://github.com/adelasia/obscura/issues) or [start a discussion](https://github.com/adelasia/obscura/discussions).
 
-For suggestions, questions, or general chat, [start a discussion](https://github.com/adelasia/obscura/discussions).
-
----
+[Captcha](https://github.com/adelasia/captcha) is a separate, optional companion mod. It was not part of this test.
 
 ## License
 
-Forks and redistributions must credit adelasia and comply with [CC BY-NC 4.0](LICENSE.txt).
+[CC BY-NC 4.0](LICENSE.txt), by adelasia. Forks and redistributions must credit adelasia and comply with the license.
